@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skill City Delivery</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script defer src="config.js"></script>
+    <script defer type="module" src="main.js"></script>
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar glass">
+        <div>
+          <p class="eyebrow">OPPIMISPELI</p>
+          <h1>Skill City Delivery</h1>
+          <p class="muted">Aja oikeaan kaistaan, toimita paketit ja opi samalla.</p>
+        </div>
+
+        <section class="panel">
+          <div class="panel-row"><span>Keikka</span><strong id="job-title">Ladataan…</strong></div>
+          <div class="panel-row"><span>Aihe</span><strong id="job-subject">–</strong></div>
+          <div class="panel-row"><span>Oikeat</span><strong id="stat-correct">0</strong></div>
+          <div class="panel-row"><span>Toimitukset</span><strong id="stat-deliveries">0</strong></div>
+          <div class="panel-row"><span>Combo</span><strong id="stat-combo">x0</strong></div>
+          <div class="panel-row"><span>Pisteet</span><strong id="stat-score">0</strong></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-row"><span>Tallennus</span><strong id="save-mode">Paikallinen</strong></div>
+          <div class="stack">
+            <input id="email" type="email" placeholder="Sähköposti (pilvitallennus)" />
+            <input id="password" type="password" placeholder="Salasana" />
+            <div class="button-row">
+              <button id="signup-btn" class="ghost">Rekisteröidy</button>
+              <button id="login-btn">Kirjaudu</button>
+            </div>
+            <div class="button-row">
+              <button id="save-btn" class="ghost">Tallenna pilveen</button>
+              <button id="logout-btn" class="ghost">Kirjaudu ulos</button>
+            </div>
+            <small class="muted">Ilman Supabase-asetuksia peli käyttää automaattisesti selaimen paikallista tallennusta.</small>
+          </div>
+        </section>
+
+        <section class="panel controls">
+          <h2>Ohjaus</h2>
+          <p>WASD / nuolinäppäimet</p>
+          <p>Vaihda kaistaa portilla ja aja oikeasta vastauksesta läpi.</p>
+          <p>Pysähdy hehkuvan toimituspisteen päälle.</p>
+          <p>Paina <kbd>R</kbd> aloittaaksesi nykyinen keikka uudelleen.</p>
+        </section>
+      </aside>
+
+      <main class="game-area">
+        <header class="topbar glass">
+          <div>
+            <span class="badge" id="phase-badge">Ajossa</span>
+            <span class="muted" id="phase-text">Aja portille ja valitse oikea kaista.</span>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-label"><span>Edistyminen</span><strong id="progress-text">1 / 5</strong></div>
+            <div class="progress"><div id="progress-fill"></div></div>
+          </div>
+        </header>
+
+        <section class="canvas-wrap glass">
+          <canvas id="game" width="1280" height="720"></canvas>
+          <div id="toast" class="toast hidden"></div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
